@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesapçı - Gizli Fotoğraf Saklama</title>
+    <meta name="description" content="Fotoğraflarınız telefonunuzdan çıkmaz. Bulut yok, sunucu yok. Sadece siz erişirsiniz.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 122, 255, 0.2);
+            color: #007AFF;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #007AFF, #5856D6, #FF9500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.5em;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 122, 255, 0.3);
+        }
+        
+        /* Download Button */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: #1a1a2e;
+            padding: 16px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255,255,255,0.2);
+        }
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 60px 20px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            color: white;
+        }
+        .feature-card p {
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+        
+        /* Privacy Section */
+        .privacy-section {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 60px 20px;
+            text-align: center;
+        }
+        .privacy-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .privacy-section p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .privacy-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .privacy-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .how-it-works h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+        }
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .step {
+            max-width: 250px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007AFF, #5856D6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        .step h3 {
+            margin-bottom: 10px;
+        }
+        .step p {
+            color: #a0a0a0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+        footer a {
+            color: #007AFF;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-copy {
+            color: #666;
+            margin-top: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+            .privacy-section {
+                padding: 40px 20px;
+                margin: 40px 10px;
+            }
+            .privacy-section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge">🔒 Gizliliğe Öncelik Veren Uygulama</div>
+            <img src="data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235856D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23bg)' rx='28'/%3E%3Crect x='20' y='18' width='80' height='84' rx='8' fill='white' fill-opacity='0.95'/%3E%3Crect x='26' y='24' width='68' height='16' rx='4' fill='%231C1C1E'/%3E%3Crect x='26' y='46' width='15' height='12' rx='3' fill='%23E5E5EA'/%3E%3Crect x='45' y='46' width='15' height='12' rx='3' fill='%23E5E5EA'/%3E%3Crect x='64' y='46' width='15' height='12' rx='3' fill='%23E5E5EA'/%3E%3Crect x='83' y='46' width='15' height='12' rx='3' fill='%23007AFF'/%3E%3Crect x='26' y='62' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='45' y='62' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='64' y='62' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='83' y='62' width='15' height='12' rx='3' fill='%23007AFF'/%3E%3Crect x='26' y='78' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='45' y='78' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='64' y='78' width='15' height='12' rx='3' fill='%23F2F2F7'/%3E%3Crect x='83' y='78' width='15' height='12' rx='3' fill='%23FF9500'/%3E%3C/svg%3E" alt="Hesapçı App Icon" class="app-icon">
+            <h1>Hesapçı</h1>
+            <p class="hero-subtitle">Dışarıdan hesap makinesi. İçeride gizli fotoğraf kasanız. Verileriniz asla telefonunuzdan çıkmaz.</p>
+            <a href="https://apps.apple.com/app/hesapci" class="download-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                App Store'dan İndir
+            </a>
+        </section>
+        
+        <!-- Features -->
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>Gerçek Hesap Makinesi</h3>
+                    <p>Tam işlevsel hesap makinesi. Kimse şüphelenmez. Toplama, çıkarma, çarpma, bölme - hepsi çalışıyor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Gizli Şifre Girişi</h3>
+                    <p>6 haneli özel şifrenizi hesap makinesinde girin, gizli galerinize ulaşın. Sadece siz bilirsiniz.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h3>Face ID & Touch ID</h3>
+                    <p>Biyometrik kimlik doğrulama ile çift katmanlı güvenlik. Hızlı ve güvenli erişim.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Klasörlerle Düzen</h3>
+                    <p>Fotoğraflarınızı kategorilere ayırın. Tatil, Aile, İş... İstediğiniz gibi organize edin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Favoriler</h3>
+                    <p>En önemli fotoğraflarınızı favorilere ekleyin, hızlıca erişin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>30 Gün Çöp Kutusu</h3>
+                    <p>Yanlışlıkla silinen fotoğraflar 30 gün boyunca kurtarılabilir.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Privacy Section -->
+        <section class="privacy-section">
+            <h2>Verileriniz Sizde Kalır</h2>
+            <p>Diğer uygulamalar fotoğraflarınızı buluta yükler. Biz? Telefonunuzdan çıkarmayız bile.</p>
+            <div class="privacy-badges">
+                <span class="privacy-badge">☁️ Bulut Yok</span>
+                <span class="privacy-badge">🖥️ Sunucu Yok</span>
+                <span class="privacy-badge">👁️ İzleme Yok</span>
+                <span class="privacy-badge">📊 Analitik Yok</span>
+            </div>
+        </section>
+        
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2>Nasıl Çalışır?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Hesap Makinesi Aç</h3>
+                    <p>Normal bir hesap makinesi gibi görünür</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Şifreni Gir</h3>
+                    <p>6 haneli gizli şifreni yaz ve = bas</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Kasana Eriş</h3>
+                    <p>Gizli galerine hoş geldin!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div>
+            <a href="privacy-policy.html">Gizlilik Politikası</a>
+            <a href="mailto:support@hesapci.app">Destek</a>
+        </div>
+        <p class="footer-copy">© 2026 Hesapçı. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>
